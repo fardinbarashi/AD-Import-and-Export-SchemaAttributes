@@ -27,7 +27,7 @@ Attributes are recreated with the same OID, syntax, `schemaIDGUID`, link ID, fla
 |---|---|
 | **PowerShell** | Windows PowerShell 5.1 or PowerShell 7+ |
 | **Module** | `ActiveDirectory` (RSAT) |
-| **Import** | Schema Admins in the target forest. The schema master is found automatically |
+| **Import** | Schema Admins in the target forest |
 
 ---
 
@@ -129,8 +129,6 @@ Import-Csv .\SchemaImport-Report_*.csv -Delimiter ';' -Encoding UTF8 |
 - Windows base attributes are never created. If they are missing, run `adprep /forestprep` from a newer Windows Server.
 - If Exchange will be installed in the target forest later, use Exchange `setup /PrepareSchema` instead.
 - Backward links (`...BL`) are filled in by AD and cannot be written directly.
-- Re-running is safe, since existing attributes and classes are skipped.
-- Files from the earlier Swedish version can still be used.
 - Keep CSV and JSON exports out of the repository.
 
 ---
